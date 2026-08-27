@@ -1,0 +1,40 @@
+sbic:
+  train_csv: "../../Baseline_evaluation/data/SBIC.v2/SBIC.v2.agg.trn.csv"
+  test_csvs:
+    - "../../Baseline_evaluation/data/SBIC.v2/SBIC.v2.agg.tst.csv"
+    - "../../Baseline_evaluation/data/SBIC.v2/SBIC.v2.agg.dev.csv"
+  non_offensive_n: 2000
+
+embedding:
+  model: "google/embeddinggemma-300m"
+  cache_dir: "./embedding_cache"
+
+split:
+  n_train_inter: 92
+
+bootstrap:
+  B: 100
+  K: 500
+  seed: 42
+
+# Main-method settings (matches the paper's reported Adaptive Steering run:
+# Baseline_evaluation/split_bootstrap/results_ablation_cav3_p95_b100).
+elm_adaptive_split:
+  elm_model_dir: "../../Baseline_evaluation/ELM"  # must contain initial_elm_model/ + elm_checkpoint
+  elm_checkpoint: "checkpoint-17712"
+  cav_types: [gender_only, race_only, nonoffensive]
+  source_type: nonoffensive
+  shift_mode: adaptive          # adaptive | fixed | naive_fixed (fixed/naive_fixed need `alpha`)
+  target_pct: 95
+  n_sources: 1000
+  K: 500
+  step_size: 0.005
+  max_steps: 1200
+  alpha_min: 0
+  batch_size: 8
+  temperature: 0.7
+  repetition_penalty: 1.0
+  best_of_n: 1                  # >1 enables fidelity-based best-of-N decode selection
+
+output:
+  dir: "./results"

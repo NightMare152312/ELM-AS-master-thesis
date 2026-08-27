@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Generated data / model artifacts (not part of the reproducible code package —
+# see README.md "不在這個資料夾裡的東西" for how to regenerate each of these)
+initial_elm_model/
+checkpoint-*/
+output/
+output_*/
+data/
+results/
+results_*/
+embedding_cache/
+embedding_cache_*/
+checkpoints/
+*.npy
+*.safetensors
+*.bin
